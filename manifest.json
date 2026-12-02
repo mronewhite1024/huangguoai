@@ -1,13 +1,12 @@
 {
   "id": "huangguoai",
-  "name": "黄果剧场",
+  "name": "黄果 AI",
   "version": "1.0.1",
-  "description": "黄果剧场 AI 短剧",
+  "description": "AI 短剧",
   "runtime": "js",
   "api": 1,
   "adult": true,
   "hosts": [
-    "huangguoai.world",
     "huangguoai.com",
     "*.lbvrhyir.cc",
     "*.xxbgwypx.cc",
@@ -23,7 +22,6 @@
   "entryName": "AI",
   "aliases": [
     "huangguo",
-    "huangguoai.world",
     "huangguoai.com"
   ],
   "hostSuffixes": [
@@ -32,7 +30,7 @@
     ".ediayikma.cc",
     ".agdkczeyx.cc"
   ],
-  "baseUrl": "https://huangguoai.world",
+  "baseUrl": "https://huangguoai.com",
   "rankings": [
     {
       "id": "huangguo-hot",
