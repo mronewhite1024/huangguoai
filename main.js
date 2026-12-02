@@ -1,13 +1,13 @@
-const siteBaseUrl = "https://huangguoai.world";
+const siteBaseUrl = "https://pku.xxbgwypx.cc";
 const userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1";
-const channel = "huangguoai.world";
+const channel = "huangguoai.com";
 const searchPageSize = 20;
 const edgeProtocol = "dx150-edge-v1";
 const edgePlayback = "playback";
 const edgeMaxSequence = 16384;
 const edgeMaxLifetime = 600;
 const edgeSessionFailure = "黄果播放会话已失效";
-const baseMirrors = ["https://huangguoai.world", "https://thu.lbvrhyir.cc", "https://pku.xxbgwypx.cc", "https://ttvoij.ediayikma.cc", "https://thu.ediayikma.cc", "https://pku.ediayikma.cc", "https://fdu.ediayikma.cc", "https://thu.agdkczeyx.cc"];
+const baseMirrors = ["https://pku.xxbgwypx.cc", "https://thu.agdkczeyx.cc", "https://thu.lbvrhyir.cc", "https://huangguoai.com", "https://ttvoij.ediayikma.cc", "https://thu.ediayikma.cc", "https://pku.ediayikma.cc", "https://fdu.ediayikma.cc"];
 const mirrorDomains = ["lbvrhyir.cc", "xxbgwypx.cc", "ediayikma.cc", "agdkczeyx.cc"];
 const categories = [
   { id: "ai-duanju", name: "AI 短剧" },
@@ -479,7 +479,7 @@ function generatedMirrors(seed, count) {
 
 function urlCandidates(raw) {
   const address = parseAddress(raw);
-  if (!address || (address.hostname !== "huangguoai.world" && address.hostname !== "huangguoai.com")) {
+  if (!address || address.hostname !== "huangguoai.com") {
     return [raw];
   }
   const found = [];
@@ -519,10 +519,25 @@ function apiReply(text) {
 }
 
 function api(path) {
-  const address = siteBaseUrl + "/api/edge/request";
-  const envelope = goJson({ body: "", content_type: "", method: "GET", path });
-  const response = host.fetchText({ url: address, referer: siteBaseUrl + "/", body: envelope, mirrors: urlCandidates(address) });
-  return apiReply(response.body);
+  const bases = ["https://pku.xxbgwypx.cc", "https://thu.agdkczeyx.cc", "https://thu.lbvrhyir.cc"];
+  let lastError = null;
+  for (const base of bases) {
+    try {
+      const address = base + path;
+      const response = host.fetchText({ url: address, referer: base + "/" });
+      const reply = JSON.parse(response.body);
+      if (reply && reply.status === 0) {
+        throw new Error(reply.msg || "接口已停用");
+      }
+      if (!reply || typeof reply !== "object") {
+        throw new Error("返回格式无效");
+      }
+      return reply.data === undefined ? null : reply.data;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError || new Error("黄果 AI 所有线路均不可用");
 }
 
 function dataShapeError(message) {
@@ -785,7 +800,7 @@ function parseRanking(rows, pageUrl) {
 
 module.exports = {
   validCategory(category) {
-    return categories.some((entry) => entry.id === category);
+    return category === "" || categories.some((entry) => entry.id === category);
   },
 
   categories() {
